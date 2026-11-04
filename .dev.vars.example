@@ -1,0 +1,12 @@
+# Zmienne Workera do `npm run preview`. Skopiuj jako .dev.vars (plik jest w .gitignore) i uzupełnij.
+# Na produkcji te same nazwy ustawiasz przez `npx wrangler secret put <NAZWA>`.
+# To nie jest .env dla Vite: żadna z tych wartości nie trafia do kodu w przeglądarce.
+
+# Adres produkcyjny webhooka n8n (węzeł Webhook, metoda POST), np. https://n8n.medytuj.app/webhook/<id>
+CONTACT_WEBHOOK_URL=
+
+# Wartość z poświadczenia „Header Auth” w węźle Webhook w n8n
+CONTACT_WEBHOOK_TOKEN=
+
+# Nazwa nagłówka z tego poświadczenia. Puste = Authorization
+CONTACT_WEBHOOK_HEADER=

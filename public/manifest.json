@@ -1,0 +1,6 @@
+{
+  "name": "Medytuj",
+  "short_name": "Medytuj",
+  "start_url": "/",
+  "display": "standalone"
+}

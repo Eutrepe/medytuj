@@ -1,0 +1,45 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Strona statyczna z dist/ plus mały Worker z endpointem formularza kontaktowego (worker/index.js).
+  "name": "medytuj",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-11-01",
+
+  // Domena musi być aktywną strefą na tym samym koncie Cloudflare (docs/deploy.md, kroki 3–6).
+  // Rekordy DNS i certyfikaty dla obu adresów Cloudflare zakłada sam przy `wrangler deploy`.
+  // www przekierowuje na adres główny reguła Redirect Rule w panelu (docs/deploy.md, krok 8).
+  "routes": [
+    { "pattern": "medytuj.app", "custom_domain": true },
+    { "pattern": "www.medytuj.app", "custom_domain": true },
+  ],
+  // Bez adresów *.workers.dev i podglądów: strona żyje tylko pod własną domeną.
+  "workers_dev": false,
+  "preview_urls": false,
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // React Router obsługuje ścieżki po stronie przeglądarki, więc nieznany adres dostaje index.html.
+    "not_found_handling": "single-page-application",
+    // Kod Workera uruchamia się tylko dla /api/*. Pliki strony idą prosto z dist/ i nie liczą się
+    // do dziennego limitu żądań Workera na darmowym planie.
+    "run_worker_first": ["/api/*"],
+  },
+
+  // Limit wysyłek formularza z jednego adresu IP. Cloudflare dopuszcza okres 10 albo 60 sekund.
+  // namespace_id to dowolna liczba, unikalna w obrębie konta.
+  "ratelimits": [
+    {
+      "name": "CONTACT_RATE_LIMIT",
+      "namespace_id": "1001",
+      "simple": { "limit": 3, "period": 60 },
+    },
+  ],
+
+  // Logi Workera (np. odmowa webhooka n8n) w panelu: Workers & Pages → medytuj → Logs.
+  "observability": { "enabled": true },
+
+  // Sekrety ustawiasz poleceniem `npx wrangler secret put <NAZWA>`, lokalnie w pliku .dev.vars
+  // (wzór w .dev.vars.example): CONTACT_WEBHOOK_URL, CONTACT_WEBHOOK_TOKEN.
+  // Opcjonalnie CONTACT_WEBHOOK_HEADER, gdy nagłówek z tokenem w n8n nie nazywa się „Authorization”.
+}

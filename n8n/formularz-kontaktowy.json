@@ -1,0 +1,303 @@
+{
+  "name": "Formularz",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "17a24df12iw75-f18d-4237-97a1-cdds5fa344f895a",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -560,
+        0
+      ],
+      "id": "bfa915d9-25d7-4a9f-907b-d514c8eb0369",
+      "name": "Webhook",
+      "webhookId": "174df575-f18d-4237-97a1-c5fa344f895a",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "QDOzttSqy2poGiTt",
+          "name": "MedytujWebHeader"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "7a693d7c-6631-4c0e-a58d-6d679b33fb1c",
+              "leftValue": "={{ $json.body.healthcheck === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -288,
+        0
+      ],
+      "id": "978154b5-10d9-4e08-a424-1fc791afc543",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"status\": \"ok\" }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        64,
+        -208
+      ],
+      "id": "03e6500a-5e48-40bc-bb30-c64c6c93622a",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "PURnuwUJqZrr7Q08",
+          "mode": "list",
+          "cachedResultName": "MedytujApp - Formularz",
+          "cachedResultUrl": "/projects/0nLiCMjOg9QyT6bG/datatables/PURnuwUJqZrr7Q08"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "consent": "={{ !!$json.body.consent }}",
+            "full_name": "={{ $json.body.name }}",
+            "email": "={{ $json.body.email }}",
+            "phone": "={{ $json.body.phone }}",
+            "message": "={{ $json.body.message }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "consent",
+              "displayName": "consent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        64,
+        16
+      ],
+      "id": "1cadc056-2c6d-4340-9294-939799fdcd7b",
+      "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "fromEmail": "Formularz medytuj.app <info@medytuj.app>",
+        "toEmail": "info@medytuj.app",
+        "subject": "={{ $('Webhook').first().json.body.subject }}",
+        "html": "=<html>\n<head><meta charset=\"UTF-8\">\n<style>\n  body { font-family: Arial, sans-serif; color: #333; background: #f7f7f7; margin: 0; padding: 0; }\n  .wrapper { max-width: 640px; margin: 0 auto; padding: 24px; background: #fff; border-top: 4px solid #f46da0; }\n  h1 { font-size: 18px; color: #2d2038; margin: 0 0 4px; }\n  .sub { font-size: 13px; color: #777; margin: 0 0 20px; }\n  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 20px; }\n  th { text-align: left; width: 150px; padding: 7px 10px; background: #fff5fb; color: #555;\n       font-weight: normal; vertical-align: top; border-bottom: 1px solid #eee; }\n  td { padding: 7px 10px; vertical-align: top; border-bottom: 1px solid #eee; }\n  .section { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #f46da0;\n             margin: 24px 0 8px; font-weight: bold; }\n  .message { background: #fff5fb; border-left: 3px solid #f46da0; padding: 12px 16px; font-size: 15px;\n             line-height: 1.6; margin-bottom: 20px; }\n  .actions a { display: inline-block; background: #f46da0; color: #fff !important; text-decoration: none;\n               padding: 9px 16px; border-radius: 4px; font-size: 14px; margin: 0 6px 6px 0; }\n  .muted { color: #777; font-size: 12px; }\n</style></head>\n<body><div class=\"wrapper\">\n  <h1>Nowa wiadomość z formularza na medytuj.app</h1>\n  <p class=\"sub\">{{ DateTime.fromISO($('Webhook').first().json.body.submittedAt).setZone('Europe/Warsaw').toFormat('d.LL.yyyy, HH:mm') }}</p>\n\n  <table>\n        <tr><th>Imię i nazwisko</th><td>{{ $('Webhook').first().json.body.html.name }}</td></tr>\n        <tr><th>E-mail</th><td>{{ $('Webhook').first().json.body.html.email }}</td></tr>\n        <tr><th>Telefon</th><td>{{ $('Webhook').first().json.body.html.phone || '-' }}</td></tr>\n  </table>\n\n  <div class=\"section\">Wiadomość</div>\n  <div class=\"message\">{{ $('Webhook').first().json.body.html.message }}</div>\n\n  <div class=\"actions\">\n    <a href=\"mailto:{{ $('Webhook').first().json.body.html.email }}\">Odpisz mailem</a>\n  </div>\n\n  <div class=\"section\">Zgoda</div>\n  <table>\n        <tr><th>Zaznaczona</th><td>{{ $('Webhook').first().json.body.consent ? 'tak' : 'NIE' }}</td></tr>\n        <tr><th>Treść</th><td>{{ $('Webhook').first().json.body.consentText }}</td></tr>\n  </table>\n\n  <p class=\"muted\">Odpowiedź na tę wiadomość trafi do osoby z formularza. ID zgłoszenia: {{ $('Webhook').first().json.body.submissionId }}</p>\n</div></body></html>",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "={{ $('Webhook').first().json.body.replyTo }}"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        320,
+        16
+      ],
+      "id": "0b7c974d-af75-4cae-a5ab-d0348ef49ebd",
+      "name": "Notify admin",
+      "webhookId": "9c2f1a64-3b7d-4e05-8a91-6f2d3c81b4ea"
+    },
+    {
+      "parameters": {
+        "fromEmail": "Medytuj <info@medytuj.app>",
+        "toEmail": "={{ $('Webhook').first().json.body.email }}",
+        "subject": "Dziękujemy za wiadomość | Medytuj",
+        "html": "=<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <style>\n    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; background-color: #f7f7f7; }\n    .wrapper { max-width: 640px; margin: 0 auto; padding: 24px; background-color: #ffffff; border-top: 4px solid #f46da0; }\n    .header { font-size: 20px; font-weight: bold; margin-bottom: 16px; color: #2d2038; }\n    .content { margin-bottom: 24px; font-size: 15px; }\n    .footer { font-size: 13px; color: #777777; margin-top: 24px; border-top: 1px solid #e5e5e5; padding-top: 16px; }\n    .footer a { color: #777777; }\n  </style>\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"header\">Dziękujemy za wiadomość</div>\n    <div class=\"content\">\n      <p>Twoja wiadomość z formularza na medytuj.app do nas dotarła. Odpowiemy na ten adres e-mail.</p>\n      <p>Jeśli ten mail trafił do Ciebie przez pomyłkę, możesz go zignorować.</p>\n    </div>\n    <div class=\"footer\">\n      Pozdrawiamy,<br>\n      <strong>Zespół Medytuj</strong><br>\n      <a href=\"https://medytuj.app\">medytuj.app</a>\n    </div>\n  </div>\n</body>\n</html>",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "info@medytuj.app"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        576,
+        16
+      ],
+      "id": "a7af5f1b-8450-478a-bb37-2480ef6c5b8a",
+      "name": "Send email",
+      "webhookId": "bdbdefd7-7672-4c22-9082-b58daf206068",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"status\": \"ok\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        832,
+        16
+      ],
+      "id": "32b4daf9-fb1a-47f8-9b43-0134ec174dd7",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row": {
+      "main": [
+        [
+          {
+            "node": "Notify admin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify admin": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send email": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c8970607-6e1b-49b3-a0bb-f4d1ebe8d25e",
+  "meta": {
+    "instanceId": "b0a04fc15c8b1fc4a482ccc462b04271064127cb0b8667dae22d42b76fbd88cc"
+  },
+  "nodeGroups": [],
+  "id": "RXotyJFwvXNy00tT",
+  "tags": []
+}

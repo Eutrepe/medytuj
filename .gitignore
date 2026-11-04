@@ -1,0 +1,14 @@
+node_modules
+dist
+*.log
+.DS_Store
+
+# Wrangler / Cloudflare: lokalny stan. Pliki .env* na wszelki wypadek, gdyby kiedyś doszły sekrety.
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+.vscode/*
+!.vscode/extensions.json
+.idea
